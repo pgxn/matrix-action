@@ -473,17 +473,6 @@
     "beta": false
   },
   {
-    "emoji": "🍎",
-    "os": "macos",
-    "arch": "arm64",
-    "runner": "macos-latest",
-    "version": 14,
-    "unsupported": true,
-    "deprecated": true,
-    "devel": false,
-    "beta": false
-  },
-  {
     "emoji": "🪟",
     "os": "windows",
     "arch": "arm64",
