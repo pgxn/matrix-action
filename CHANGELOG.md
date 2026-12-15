@@ -7,6 +7,15 @@ All notable changes to this project will be documented in this file. It uses the
   [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
     "Semantic Versioning 2.0.0"
 
+## [v0.1.2] — 2026-12-15
+
+## 🆙 Dependencies
+
+*   Upgraded the Ubuntu ARM runner from `ubuntu-24.04-arm` to
+    `ubuntu-26.04-arm`.
+
+  [v0.1.2]: https://github.com/pgxn/postgres-action/compare/v0.1.1...v0.1.2
+
 ## [v0.1.1] — 2026-09-26
 
 The theme of this release is *Pasto.*

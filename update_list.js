@@ -7,7 +7,7 @@
  */
 const ARCH = {
   macOS: { arm64: "macos-latest" },
-  linux: { arm64: "ubuntu-24.04-arm", amd64: "ubuntu-latest" },
+  linux: { arm64: "ubuntu-26.04-arm", amd64: "ubuntu-latest" },
   windows: { arm64: "windows-11-arm", amd64: "windows-latest" },
 };
 

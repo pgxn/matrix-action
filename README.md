@@ -106,7 +106,7 @@ Example:
   "emoji": "🐧",
   "os": "linux",
   "arch": "arm64",
-  "runner": "ubuntu-24.04-arm",
+  "runner": "ubuntu-26.04-arm",
   "version": 20,
   "unsupported": false,
   "deprecated": false,

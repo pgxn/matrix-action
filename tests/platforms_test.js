@@ -94,7 +94,7 @@ import("../platforms.js").then((mod) => {
         emoji: "🐧",
         os: "linux",
         arch: "arm64",
-        runner: "ubuntu-24.04-arm",
+        runner: "ubuntu-26.04-arm",
         version: 18,
         deprecated: false,
         devel: false,
