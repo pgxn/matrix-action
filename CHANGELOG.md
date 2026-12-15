@@ -9,7 +9,7 @@ All notable changes to this project will be documented in this file. It uses the
 
 ## [v0.1.2] — 2026-12-15
 
-## 🆙 Dependencies
+### 🆙 Dependencies
 
 *   Upgraded the Ubuntu ARM runner from `ubuntu-24.04-arm` to
     `ubuntu-26.04-arm`.
