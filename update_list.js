@@ -11,12 +11,24 @@ const ARCH = {
   windows: { arm64: "windows-11-arm", amd64: "windows-latest" },
 };
 
+/// Fetch an HTTP resource by its URL. Pass an optional [RequestInit] to
+/// modify the behavior of the request.
+async function getResource(url, options) {
+  const response = await fetch(url, options);
+  if (response.ok) {
+    return response;
+  }
+  throw new Error(`HTTP error ${response.status} fetching ${url}`);
+}
+
+/// Fetch the JSON for a Homebrew formula.
 async function getFormula(name) {
-  const response = await fetch(
+  const response = await getResource(
     `https://formulae.brew.sh/api/formula/${name}.json`,
   );
   return await response.json();
 }
+
 /// Construct platform records for macOS from a Homebrew Formula. Returns an
 /// empty array for a disabled formula.
 function newMac(formula, minSupported) {
@@ -57,7 +69,7 @@ async function macOS(minSupported) {
 }
 
 async function windows(minSupported) {
-  const response = await fetch(
+  const response = await getResource(
     "https://raw.githubusercontent.com/mkevenaar/chocolatey-packages/refs/heads/master/automatic/postgresql/postgresql.json",
   );
   const versions = await response.json();
@@ -89,8 +101,9 @@ async function windows(minSupported) {
 }
 
 async function linux(minSupported) {
-  const response = await fetch(
+  const response = await getResource(
     "https://salsa.debian.org/postgresql/apt.postgresql.org/-/raw/master/pgapt.conf",
+    { redirect: "error" },
   );
 
   // Regular expressions to match lines of interest from pgapt.conf.
@@ -195,7 +208,9 @@ async function linux(minSupported) {
 ///
 /// [versions.json]: https://www.postgresql.org/versions.json
 async function minSupported() {
-  const response = await fetch("https://www.postgresql.org/versions.json");
+  const response = await getResource(
+    "https://www.postgresql.org/versions.json",
+  );
   const versions = await response.json();
   versions.sort((a, b) => Number(a.major) - Number(b.major));
   return Number(versions.find((e) => e.supported).major);

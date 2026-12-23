@@ -7,6 +7,17 @@ All notable changes to this project will be documented in this file. It uses the
   [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
     "Semantic Versioning 2.0.0"
 
+## [v0.1.3] — 2026-12-23
+
+### 🪲 Bug Fixes
+
+*   Fixed a but where an update removed platforms from `platforms.json` due to
+    a lack of error checking when fetching the list. `update_list.js` now
+    raises an error if an attempt to fetch an HTTP resource fails. Thanks to
+    @jsc0218 for the report (#2).
+
+  [v0.1.3]: https://github.com/pgxn/postgres-action/compare/v0.1.2...v0.1.3
+
 ## [v0.1.2] — 2026-12-15
 
 ### 🆙 Dependencies
